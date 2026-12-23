@@ -4,8 +4,10 @@ import { useAuth } from '../context/AuthContext';
 import { getRoleHome } from './ProtectedRoute';
 
 function navClass({ isActive }) {
-  return `rounded-lg px-3 py-2 text-sm font-medium transition ${
-    isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100'
+  return `rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
+    isActive 
+      ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md' 
+      : 'text-slate-600 hover:bg-slate-100 hover:text-indigo-700'
   }`;
 }
 
@@ -21,15 +23,20 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link to="/" className="text-xl font-bold tracking-tight text-indigo-700">
-            Ngulik
+      <header className="sticky top-0 z-50 border-b border-slate-200/60 bg-white/80 backdrop-blur-lg shadow-sm">
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+          <Link to="/" className="flex items-center gap-2">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-bold text-lg shadow-md">
+              N
+            </div>
+            <span className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+              Ngulik
+            </span>
           </Link>
 
           <button
             type="button"
-            className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 md:hidden"
+            className="rounded-xl p-2 text-slate-600 transition hover:bg-slate-100 md:hidden"
             aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={menuOpen}
             aria-controls="navigasi-utama"
@@ -46,7 +53,7 @@ export default function Layout() {
 
           <nav
             id="navigasi-utama"
-            className={`${menuOpen ? 'flex' : 'hidden'} absolute inset-x-4 top-full z-40 max-h-[calc(100vh-5rem)] flex-col gap-2 overflow-y-auto rounded-xl border border-slate-200 bg-white p-3 shadow-lg md:static md:flex md:max-h-none md:flex-row md:flex-wrap md:items-center md:gap-2 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:overflow-visible`}
+            className={`${menuOpen ? 'flex' : 'hidden'} absolute inset-x-4 top-full z-40 max-h-[calc(100vh-5rem)] flex-col gap-2 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xl md:static md:flex md:max-h-none md:flex-row md:flex-wrap md:items-center md:gap-2 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:overflow-visible`}
             aria-label="Navigasi utama"
             onClick={() => setMenuOpen(false)}
           >
@@ -60,10 +67,13 @@ export default function Layout() {
             )}
             {isAuthenticated ? (
               <>
+                <div className="md:mx-2 my-2 md:my-0 h-px md:h-auto md:w-px bg-slate-200" />
                 <NavLink to={getRoleHome(user.role)} className={navClass}>
-                  Dashboard {user.role === 'klien' ? 'Klien' : 'Penyedia'}
+                  Dashboard
                 </NavLink>
-                <span className="px-3 text-sm text-slate-500">{user.nama}</span>
+                <span className="px-4 py-2 text-sm font-medium text-slate-500">
+                  {user.nama}
+                </span>
                 <button
                   type="button"
                   onClick={handleLogout}
@@ -75,6 +85,7 @@ export default function Layout() {
               </>
             ) : (
               <>
+                <div className="md:mx-2 my-2 md:my-0 h-px md:h-auto md:w-px bg-slate-200" />
                 <NavLink to="/login" className={navClass}>Masuk</NavLink>
                 <Link to="/register" className="btn-primary w-full text-center md:w-auto">Daftar</Link>
               </>
@@ -83,12 +94,13 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
         <Outlet />
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-4 text-center text-sm text-slate-500">
-        Ngulik — marketplace jasa IT oleh mahasiswa
+      <footer className="border-t border-slate-200/60 bg-white/50 backdrop-blur-sm py-6 text-center text-sm text-slate-500">
+        <p className="font-medium">Ngulik — Marketplace Jasa IT oleh Mahasiswa</p>
+        <p className="mt-1 text-xs">© 2024 Ngulik. All rights reserved.</p>
       </footer>
     </div>
   );
