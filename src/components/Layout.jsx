@@ -26,6 +26,7 @@ export default function Layout() {
           </Link>
           <nav className="flex flex-wrap items-center gap-2" aria-label="Navigasi utama">
             <NavLink to="/" className={navClass}>Beranda</NavLink>
+            <NavLink to="/jasa" className={navClass}>Jasa</NavLink>
             {isAuthenticated ? (
               <>
                 <NavLink to={getRoleHome(user.role)} className={navClass}>
