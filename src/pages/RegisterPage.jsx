@@ -60,6 +60,9 @@ export default function RegisterPage() {
     <div className="mx-auto max-w-md">
       <div className="card">
         <div className="mb-6">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-indigo-600 text-white font-bold text-xl">
+            N
+          </div>
           <h1 className="text-2xl font-semibold text-slate-900">Buat akun Ngulik</h1>
           <p className="mt-2 text-sm text-slate-600">
             Pilih role sesuai cara Anda menggunakan marketplace.
@@ -137,7 +140,7 @@ export default function RegisterPage() {
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Sudah punya akun?{' '}
-          <Link to="/login" className="font-medium text-slate-900 hover:underline">
+          <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-700">
             Masuk di sini
           </Link>
         </p>
