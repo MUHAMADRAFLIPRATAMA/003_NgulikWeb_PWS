@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getRoleHome } from './ProtectedRoute';
@@ -11,6 +12,7 @@ function navClass({ isActive }) {
 export default function Layout() {
   const { user, isAuthenticated, logout, loading } = useAuth();
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   async function handleLogout() {
     await logout();
@@ -20,11 +22,34 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Link to="/" className="text-xl font-bold tracking-tight text-indigo-700">
             Ngulik
           </Link>
-          <nav className="flex flex-wrap items-center gap-2" aria-label="Navigasi utama">
+
+          <button
+            type="button"
+            className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 md:hidden"
+            aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
+            aria-expanded={menuOpen}
+            aria-controls="navigasi-utama"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              {menuOpen ? (
+                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+              ) : (
+                <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
+              )}
+            </svg>
+          </button>
+
+          <nav
+            id="navigasi-utama"
+            className={`${menuOpen ? 'flex' : 'hidden'} absolute inset-x-4 top-full z-40 max-h-[calc(100vh-5rem)] flex-col gap-2 overflow-y-auto rounded-xl border border-slate-200 bg-white p-3 shadow-lg md:static md:flex md:max-h-none md:flex-row md:flex-wrap md:items-center md:gap-2 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:overflow-visible`}
+            aria-label="Navigasi utama"
+            onClick={() => setMenuOpen(false)}
+          >
             <NavLink to="/" className={navClass}>Beranda</NavLink>
             <NavLink to="/jasa" className={navClass}>Jasa</NavLink>
             <NavLink to="/portofolio" className={navClass}>Portofolio</NavLink>
@@ -38,12 +63,12 @@ export default function Layout() {
                 <NavLink to={getRoleHome(user.role)} className={navClass}>
                   Dashboard {user.role === 'klien' ? 'Klien' : 'Penyedia'}
                 </NavLink>
-                <span className="hidden text-sm text-slate-500 sm:inline">{user.nama}</span>
+                <span className="px-3 text-sm text-slate-500">{user.nama}</span>
                 <button
                   type="button"
                   onClick={handleLogout}
                   disabled={loading}
-                  className="btn-secondary"
+                  className="btn-secondary w-full md:w-auto"
                 >
                   {loading ? 'Memproses...' : 'Keluar'}
                 </button>
@@ -51,7 +76,7 @@ export default function Layout() {
             ) : (
               <>
                 <NavLink to="/login" className={navClass}>Masuk</NavLink>
-                <Link to="/register" className="btn-primary">Daftar</Link>
+                <Link to="/register" className="btn-primary w-full text-center md:w-auto">Daftar</Link>
               </>
             )}
           </nav>

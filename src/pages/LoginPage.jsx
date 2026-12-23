@@ -28,6 +28,10 @@ export default function LoginPage() {
       setError('Email dan password wajib diisi.');
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setError('Format email tidak valid.');
+      return;
+    }
 
     try {
       const data = await login({
@@ -61,7 +65,7 @@ export default function LoginPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div>
             <label htmlFor="email" className="label">Email</label>
             <input

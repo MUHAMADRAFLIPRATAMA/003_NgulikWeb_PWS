@@ -48,6 +48,21 @@ Backend tetap menjadi penegak otorisasi. Menu dan route frontend hanya membatasi
 - Logout memanggil `/logout` dan membersihkan token lokal.
 - Setiap halaman memiliki state loading, kosong, dan error. Form memakai modal validasi, hapus memakai konfirmasi, dan daftar mendukung pencarian debounce serta pagination.
 
+## Audit UI/UX browser
+
+Selain test unit, frontend telah diuji dengan Chromium headless menggunakan response API tiruan (tanpa mengubah data Supabase). **16 skenario lulus**, mencakup:
+
+- Beranda desktop dan HP tanpa horizontal overflow.
+- Menu hamburger HP, direct URL login/register, dan guard route per role.
+- Detail jasa beserta portofolio penyedia serta detail portofolio.
+- Validasi dan create jasa/pesanan/ulasan.
+- Search, konfirmasi hapus, perubahan status order, dan persetujuan milestone.
+- State loading, empty, error, serta tombol coba lagi.
+- Register, login, logout, dan pembersihan sesi lokal.
+- Console error pada alur normal: tidak ditemukan.
+
+Perbaikan UI yang ditemukan audit: favicon 404 dihapus dengan favicon SVG, validasi form memakai pesan Indonesia yang konsisten, dan navbar HP dirapikan dengan menu hamburger.
+
 ## Deployment Vercel
 
 `vercel.json` berisi rewrite SPA agar direct URL React Router tidak kembali 404. Set environment variable `VITE_API_URL` di proyek Vercel, lalu deploy dari branch yang berisi perubahan ini.

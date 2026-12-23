@@ -87,7 +87,7 @@ export default function ServiceFormModal({ open, service, onClose, onSave, savin
       onClose={saving ? () => {} : onClose}
       title={service ? 'Ubah jasa' : 'Tambah jasa'}
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         {submitError && (
           <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">
             {submitError}

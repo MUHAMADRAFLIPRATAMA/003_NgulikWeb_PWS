@@ -30,6 +30,11 @@ export default function RegisterPage() {
       return;
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setError('Format email tidak valid.');
+      return;
+    }
+
     if (form.password.length < 8) {
       setError('Password minimal 8 karakter.');
       return;
@@ -67,7 +72,7 @@ export default function RegisterPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div>
             <label htmlFor="nama" className="label">Nama</label>
             <input
