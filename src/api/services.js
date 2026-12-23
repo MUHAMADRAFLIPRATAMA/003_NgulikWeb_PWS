@@ -17,6 +17,10 @@ export function getServices(params = {}) {
   return apiRequest(`/services${buildQuery(params)}`, { auth: false });
 }
 
+export function getService(id) {
+  return apiRequest(`/services/${id}`, { auth: false });
+}
+
 export function createService(payload) {
   return apiRequest('/services', {
     method: 'POST',

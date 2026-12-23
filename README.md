@@ -1,6 +1,6 @@
 # Ngulik Web
 
-Frontend React untuk marketplace jasa IT oleh mahasiswa. Project ini terpisah dari backend `0003_Ngulik_PWS`.
+Frontend React untuk **Ngulik**, marketplace jasa IT oleh mahasiswa. Repository ini terpisah dari backend `0003_Ngulik_PWS`.
 
 ## Teknologi
 
@@ -8,6 +8,7 @@ Frontend React untuk marketplace jasa IT oleh mahasiswa. Project ini terpisah da
 - React Router
 - Tailwind CSS
 - `fetch` untuk REST API
+- Vitest + Testing Library untuk test komponen
 
 ## Menjalankan di lokal
 
@@ -18,22 +19,53 @@ Frontend React untuk marketplace jasa IT oleh mahasiswa. Project ini terpisah da
    VITE_API_URL=https://0003-ngulik-pws.vercel.app/api
    ```
 4. Jalankan `npm run dev` dan buka URL yang ditampilkan Vite.
-5. Verifikasi production build dengan `npm run build`.
+5. Jalankan test dan production build:
+   ```bash
+   npm test
+   npm run build
+   ```
 
-## Catatan progres Tahap 1
+## Halaman dan hak akses
 
-- Setup React + Vite + React Router + Tailwind CSS.
-- API client memakai `VITE_API_URL` dan format response sesuai OpenAPI backend.
-- Login, register, logout, penyimpanan sesi, dan route berdasarkan role `klien`/`penyedia`.
-- Refresh token diproses single-flight dan request diulang sekali setelah access token kedaluwarsa.
-- Halaman dashboard role masih berisi placeholder karena fitur CRUDS akan dibangun pada tahap berikutnya.
+| Route | Akses | Fungsi |
+|---|---|---|
+| `/` | Publik | Beranda Ngulik |
+| `/jasa` | Publik | Daftar, cari, filter, detail jasa, dan portofolio penyedia; penyedia pemilik dapat CRUD jasa |
+| `/portofolio` | Publik | Daftar, cari, detail portofolio; penyedia pemilik dapat CRUD portofolio |
+| `/pesanan` | `klien`, `penyedia` | Pesanan terkait, pencarian/filter, detail, dan aksi status sesuai role |
+| `/milestone` | `klien`, `penyedia` | Milestone terkait, pengajuan, persetujuan/revisi, dan kelola sesuai role |
+| `/ulasan` | `klien` | Ulasan untuk pesanan milik klien yang berstatus `selesai` |
+| `/login`, `/register` | Publik | Autentikasi dan pendaftaran |
+| `/klien`, `/penyedia` | Sesuai role | Dashboard masing-masing role |
 
-Endpoint dan field hanya mengikuti `openapi.json` backend. Jangan menambahkan panggilan API yang belum ada di spesifikasi.
+Backend tetap menjadi penegak otorisasi. Menu dan route frontend hanya membatasi tampilan.
 
-## Pembaruan Tahap 1 — Layout dan Jasa
+## Perilaku API client
 
-- Navbar memiliki menu Jasa dan tetap responsif.
-- Komponen bersama tersedia: Button, Input, Modal, ConfirmDialog, Badge, Card, Pagination, SearchBar, dan Toast.
-- Halaman `/jasa` mendukung pencarian debounce, filter kategori/harga, pagination, kartu jasa, serta state loading, kosong, dan error.
-- Penyedia pemilik dapat menambah, mengubah, dan menghapus jasa melalui modal dan konfirmasi hapus; otorisasi tetap diverifikasi backend.
-- Detail jasa dan portofolio akan dilanjutkan pada tahap berikutnya.
+- Semua endpoint mengikuti `openapi.json` backend; field dan response tidak dikarang.
+- Access token kedaluwarsa memicu `/refresh` sekali dengan mekanisme single-flight, lalu request diulang sekali.
+- Jika refresh gagal, sesi dibersihkan dan pengguna diarahkan ke login.
+- Logout memanggil `/logout` dan membersihkan token lokal.
+- Setiap halaman memiliki state loading, kosong, dan error. Form memakai modal validasi, hapus memakai konfirmasi, dan daftar mendukung pencarian debounce serta pagination.
+
+## Deployment Vercel
+
+`vercel.json` berisi rewrite SPA agar direct URL React Router tidak kembali 404. Set environment variable `VITE_API_URL` di proyek Vercel, lalu deploy dari branch yang berisi perubahan ini.
+
+## Catatan keamanan dan aturan bisnis
+
+- Jangan menulis password, token, JWT secret, `POSTGRES_URL`, atau isi `.env` ke repository.
+- Harga order diambil backend dari Service, bukan dari form.
+- Transisi status order dan milestone divalidasi backend.
+- Order hanya dapat `selesai` jika minimal satu milestone ada dan semuanya `disetujui`.
+- Data yang memiliki turunan tidak boleh dihapus sembarangan; backend mengembalikan `409`.
+- Joki tugas akademik dilarang.
+
+## Catatan progres
+
+- Auth, route per role, refresh token, dan logout sudah tersedia.
+- UI/UX bersama dan test komponen sudah ditambahkan.
+- Halaman Jasa, Portofolio, Pesanan, Milestone, dan Ulasan telah dibuat mengikuti OpenAPI.
+- Detail jasa menampilkan portofolio penyedia melalui endpoint yang sudah ada.
+- Test lokal terakhir: **15 test lulus**; production build berhasil; `npm audit` penuh: **0 vulnerabilities**.
+- Perubahan belum di-commit, di-push, atau di-deploy oleh agent.

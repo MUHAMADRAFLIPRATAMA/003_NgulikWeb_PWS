@@ -1,7 +1,7 @@
 import { Badge, Button, Card } from './ui';
 import { formatRupiah } from '../utils/format';
 
-export default function ServiceCard({ service, canManage, onEdit, onDelete }) {
+export default function ServiceCard({ service, canManage, onEdit, onDelete, onDetail }) {
   return (
     <Card className="flex h-full flex-col">
       <div className="flex items-start justify-between gap-3">
@@ -18,12 +18,15 @@ export default function ServiceCard({ service, canManage, onEdit, onDelete }) {
         <p className="mt-1 text-sm text-slate-500">Estimasi {service.lama_hari} hari</p>
       </div>
 
-      {canManage && (
-        <div className="mt-5 flex gap-2 border-t border-slate-100 pt-4">
-          <Button variant="ghost" onClick={() => onEdit(service)}>Ubah</Button>
-          <Button variant="danger" onClick={() => onDelete(service)}>Hapus</Button>
-        </div>
-      )}
+      <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+        <Button variant="ghost" onClick={() => onDetail(service)}>Detail</Button>
+        {canManage && (
+          <>
+            <Button variant="ghost" onClick={() => onEdit(service)}>Ubah</Button>
+            <Button variant="danger" onClick={() => onDelete(service)}>Hapus</Button>
+          </>
+        )}
+      </div>
     </Card>
   );
 }

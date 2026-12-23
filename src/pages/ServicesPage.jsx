@@ -17,6 +17,7 @@ import {
 } from '../components/ui';
 import ServiceCard from '../components/ServiceCard';
 import ServiceFormModal from '../components/ServiceFormModal';
+import ServiceDetailModal from '../components/ServiceDetailModal';
 
 const PAGE_SIZE = 6;
 const EMPTY_FILTERS = { kategori: '', harga_min: '', harga_max: '' };
@@ -41,6 +42,7 @@ export default function ServicesPage() {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [detailServiceId, setDetailServiceId] = useState(null);
 
   const loadServices = useCallback(async () => {
     setLoading(true);
@@ -243,6 +245,7 @@ export default function ServicesPage() {
               && Number(service.penyedia_id) === Number(user.id)}
             onEdit={openEditModal}
             onDelete={setDeleteTarget}
+            onDetail={(service) => setDetailServiceId(service.id)}
           />
         ))}
       </div>
@@ -260,6 +263,11 @@ export default function ServicesPage() {
         onClose={() => setModal({ open: false, service: null })}
         onSave={handleSave}
         saving={saving}
+      />
+
+      <ServiceDetailModal
+        serviceId={detailServiceId}
+        onClose={() => setDetailServiceId(null)}
       />
 
       <ConfirmDialog

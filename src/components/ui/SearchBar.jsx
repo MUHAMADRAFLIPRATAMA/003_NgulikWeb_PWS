@@ -8,6 +8,7 @@ export default function SearchBar({
 }) {
   const [localValue, setLocalValue] = useState(value);
   const onChangeRef = useRef(onChange);
+  const isFirstRender = useRef(true);
 
   useEffect(() => {
     onChangeRef.current = onChange;
@@ -18,6 +19,11 @@ export default function SearchBar({
   }, [value]);
 
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return undefined;
+    }
+
     const timer = setTimeout(() => {
       onChangeRef.current(localValue);
     }, debounce);
