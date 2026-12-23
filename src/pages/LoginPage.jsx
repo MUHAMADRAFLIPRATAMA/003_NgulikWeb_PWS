@@ -47,28 +47,25 @@ export default function LoginPage() {
   return (
     <div className="mx-auto max-w-md">
       <div className="card">
-        <div className="mb-8 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-bold text-2xl shadow-lg mb-4">
-            N
-          </div>
-          <h1 className="text-2xl font-bold text-slate-900">Selamat Datang Kembali</h1>
+        <div className="mb-6">
+          <h1 className="text-2xl font-semibold text-slate-900">Masuk ke Ngulik</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Masuk ke akun Ngulik Anda
+            Gunakan email dan password akun Anda.
           </p>
         </div>
 
         {notice && (
-          <div className="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-700" role="status">
+          <div className="mb-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-700" role="status">
             {notice}
           </div>
         )}
         {error && (
-          <div className="mb-4 rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-700" role="alert">
+          <div className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div>
             <label htmlFor="email" className="label">Email</label>
             <input
@@ -104,7 +101,7 @@ export default function LoginPage() {
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Belum punya akun?{' '}
-          <Link to="/register" className="font-semibold text-indigo-600 hover:text-indigo-700">
+          <Link to="/register" className="font-medium text-slate-900 hover:underline">
             Daftar di sini
           </Link>
         </p>

@@ -59,25 +59,22 @@ export default function RegisterPage() {
   return (
     <div className="mx-auto max-w-md">
       <div className="card">
-        <div className="mb-8 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-bold text-2xl shadow-lg mb-4">
-            N
-          </div>
-          <h1 className="text-2xl font-bold text-slate-900">Buat Akun Baru</h1>
+        <div className="mb-6">
+          <h1 className="text-2xl font-semibold text-slate-900">Buat akun Ngulik</h1>
           <p className="mt-2 text-sm text-slate-600">
-            Bergabung dengan komunitas Ngulik
+            Pilih role sesuai cara Anda menggunakan marketplace.
           </p>
         </div>
 
         {error && (
-          <div className="mb-4 rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-700" role="alert">
+          <div className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div>
-            <label htmlFor="nama" className="label">Nama Lengkap</label>
+            <label htmlFor="nama" className="label">Nama</label>
             <input
               id="nama"
               name="nama"
@@ -86,7 +83,7 @@ export default function RegisterPage() {
               className="input"
               value={form.nama}
               onChange={handleChange}
-              placeholder="Nama lengkap Anda"
+              placeholder="Nama lengkap"
               required
             />
           </div>
@@ -120,7 +117,7 @@ export default function RegisterPage() {
             />
           </div>
           <div>
-            <label htmlFor="role" className="label">Saya adalah</label>
+            <label htmlFor="role" className="label">Role</label>
             <select
               id="role"
               name="role"
@@ -129,18 +126,18 @@ export default function RegisterPage() {
               onChange={handleChange}
               required
             >
-              <option value="klien">Klien — Saya ingin memesan jasa</option>
-              <option value="penyedia">Penyedia — Saya ingin menawarkan jasa</option>
+              <option value="klien">Klien — memesan jasa</option>
+              <option value="penyedia">Penyedia — menawarkan jasa</option>
             </select>
           </div>
           <button type="submit" className="btn-primary w-full" disabled={loading}>
-            {loading ? 'Memproses...' : 'Daftar Sekarang'}
+            {loading ? 'Memproses...' : 'Daftar'}
           </button>
         </form>
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Sudah punya akun?{' '}
-          <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-700">
+          <Link to="/login" className="font-medium text-slate-900 hover:underline">
             Masuk di sini
           </Link>
         </p>
