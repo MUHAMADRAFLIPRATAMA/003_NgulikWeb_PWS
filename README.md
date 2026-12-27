@@ -48,6 +48,13 @@ Backend tetap menjadi penegak otorisasi. Menu dan route frontend hanya membatasi
 - Logout memanggil `/logout` dan membersihkan token lokal.
 - Setiap halaman memiliki state loading, kosong, dan error. Form memakai modal validasi, hapus memakai konfirmasi, dan daftar mendukung pencarian debounce serta pagination.
 
+## Asisten mencari jasa
+
+- Widget **Asisten Ngulik** tersedia di semua halaman dan dapat membuka detail jasa melalui `/jasa?service=<id>`.
+- Frontend mengirim `POST /chat` dengan body `{ "message": "..." }`; response berupa `{ "reply": "...", "services": [...] }`.
+- Secara default endpoint mengikuti `VITE_API_URL`. Jika backend chat dipisah, atur `VITE_CHAT_API_URL` sebagai base URL backend ditambah `/api`.
+- Backend memerlukan `GEMINI_API_KEY` untuk Google Gemini; API key tetap berada di server dan tidak diekspos ke browser.
+
 ## Audit UI/UX browser
 
 Selain test unit, frontend telah diuji dengan Chromium headless menggunakan response API tiruan (tanpa mengubah data Supabase). **16 skenario lulus**, mencakup:

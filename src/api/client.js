@@ -18,8 +18,8 @@ export class ApiError extends Error {
 
 let refreshPromise = null;
 
-function getApiUrl() {
-  const value = import.meta.env.VITE_API_URL;
+function getApiUrl(baseUrl) {
+  const value = baseUrl || import.meta.env.VITE_API_URL;
 
   if (!value) {
     throw new ApiError(500, 'VITE_API_URL belum diisi. Salin .env.example menjadi .env.');
@@ -62,7 +62,8 @@ async function request(path, options = {}) {
     method = 'GET',
     body,
     auth = true,
-    retry = true
+    retry = true,
+    baseUrl
   } = options;
   const headers = { Accept: 'application/json' };
 
@@ -71,7 +72,7 @@ async function request(path, options = {}) {
   const accessToken = auth ? getAccessToken() : null;
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
 
-  const url = getApiUrl();
+  const url = getApiUrl(baseUrl);
   let response;
   try {
     response = await fetch(`${url}${path}`, {
@@ -90,7 +91,7 @@ async function request(path, options = {}) {
       throw error;
     }
 
-    return request(path, { method, body, auth: true, retry: false });
+    return request(path, { method, body, auth: true, retry: false, baseUrl });
   }
 
   try {

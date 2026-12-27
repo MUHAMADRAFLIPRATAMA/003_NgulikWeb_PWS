@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getRoleHome } from './ProtectedRoute';
+import ChatWidget from './ChatWidget';
 
 function navClass({ isActive }) {
   return `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
@@ -93,6 +94,8 @@ export default function Layout() {
       <footer className="border-t border-slate-200 bg-white py-4 text-center text-sm text-slate-500">
         Ngulik — marketplace jasa IT oleh mahasiswa
       </footer>
+
+      <ChatWidget />
     </div>
   );
 }

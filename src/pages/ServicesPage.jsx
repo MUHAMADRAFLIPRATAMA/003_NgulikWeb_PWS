@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   createService,
@@ -24,6 +25,8 @@ const EMPTY_FILTERS = { kategori: '', harga_min: '', harga_max: '' };
 
 export default function ServicesPage() {
   const { user, isAuthenticated } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const serviceParam = searchParams.get('service');
   const [services, setServices] = useState([]);
   const [pagination, setPagination] = useState({
     page: 1,
@@ -73,6 +76,14 @@ export default function ServicesPage() {
     loadServices();
   }, [loadServices]);
 
+  useEffect(() => {
+    if (!serviceParam) return;
+    const id = Number(serviceParam);
+    if (Number.isInteger(id) && id > 0) {
+      setDetailServiceId(id);
+    }
+  }, [serviceParam]);
+
   const closeToast = useCallback(() => setToast(null), []);
 
   function handleSearch(value) {
@@ -102,6 +113,15 @@ export default function ServicesPage() {
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  }
+
+  function closeDetail() {
+    setDetailServiceId(null);
+    if (!serviceParam) return;
+
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('service');
+    setSearchParams(nextParams, { replace: true });
   }
 
   function openCreateModal() {
@@ -267,7 +287,7 @@ export default function ServicesPage() {
 
       <ServiceDetailModal
         serviceId={detailServiceId}
-        onClose={() => setDetailServiceId(null)}
+        onClose={closeDetail}
       />
 
       <ConfirmDialog
